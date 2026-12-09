@@ -1,0 +1,24 @@
+--- loc_head.py	2026-12-05 00:06:07
++++ span/t/loc_head.py	2026-12-05 10:06:12
+@@ -20,6 +20,7 @@
+ FPS, ROOT = float(os.environ.get('FPS', 5)), os.environ.get('ROOT', '/kaggle/input')   # frame rate and place of the cached features
+ DIAG = os.environ.get('DIAG', '').split(',')                # decodes: aud / mix = speed from the sound, a1 = no rescale
+ HOLD, FOLDS = int(os.environ.get('HOLD', 0)), 5            # with PSEUDO: this fifth of the pseudo clips is predicted, not trained on
++VWIN = bool(os.environ.get('VWIN'))                        # training windows of 5-14 s instead of 5 s
+ WIN, EPOCHS, BATCH, SEED, VS = int(5 * FPS), int(os.environ.get('EPOCHS', 40)), 64, 4699, 50.0   # WIN = 5 s of frames, the shortest clip; VS = speed unit (m/s)
+ FEATS = sorted(f for f in glob.glob(f'{ROOT}/**/feat_*.npy', recursive=True)                # one or more cached feature files
+                if ('feat_validation' in f) == TEST or TEST and SELF)
+@@ -121,9 +122,10 @@
+         sched = torch.optim.lr_scheduler.OneCycleLR(opt, 2e-3, total_steps=steps)
+         scaler = torch.cuda.amp.GradScaler()
+         for step in range(steps):
+-            c = tr.sample(BATCH, weights=wt, random_state=step + 100000 * seed)
+-            s = torch.from_numpy(c.start.to_numpy() + np.random.randint(0, c.n.to_numpy() - WIN + 1)).cuda()
+-            i = s[:, None] + torch.arange(WIN, device='cuda')                                  # random 5 s window per clip
++            W = int(np.random.choice([25, 40, 55, 70])) if VWIN else WIN
++            c = tr[tr.n >= W].sample(BATCH, replace=True, random_state=step + 100000 * seed) if VWIN else tr.sample(BATCH, weights=wt, random_state=step + 100000 * seed)
++            s = torch.from_numpy(c.start.to_numpy() + np.random.randint(0, c.n.to_numpy() - W + 1)).cuda()
++            i = s[:, None] + torch.arange(W, device='cuda')                                    # random window per clip
+             with torch.autocast('cuda'):
+                 o = model(X[i].float()).flatten(0, 1)
+                 out = o[:, :-1]

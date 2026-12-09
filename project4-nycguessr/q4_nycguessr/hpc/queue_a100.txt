@@ -1,0 +1,26 @@
+dinolfull 9 _e9f 336
+sclipfull 9 _e9f 336
+sclipfull 9 _full 336
+dinolfull 9 _full 336
+sclipfull 1 _c85_full 336 0 0.85 sclipfull_con_full
+dinolfull 1 _c78_full 336 0 0.78 dinolfull_con_full
+sclipfull 1 _e9f_c85 336 0 0.85 sclipfull_con_e9f
+dinolfull 1 _e9f_c78 336 0 0.78 dinolfull_con_e9f
+sclipfull 9 _s1_full 336 1
+dinolfull 9 _s1_full 336 1
+sclipfull 9 _s2_full 336 2
+dinolfull 9 _s2_full 336 2
+sclipfull 9 _s3_full 336 3
+dinolfull 9 _s3_full 336 3
+sclipfull 9 _s4_full 336 4
+dinolfull 9 _s4_full 336 4
+sclipfull 9 _s5_full 336 5
+dinolfull 9 _s5_full 336 5
+sclipfull 9 _s6_full 336 6
+dinolfull 9 _s6_full 336 6
+sclipfull 9 _s7_full 336 7
+dinolfull 9 _s7_full 336 7
+sclipfull 9 _s8_full 336 8
+dinolfull 9 _s8_full 336 8
+sclipfull 9 _s9_full 336 9
+dinolfull 9 _s9_full 336 9
